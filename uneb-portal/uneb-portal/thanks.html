@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enquiry Received | UNEB UACE 2026 Candidate Support Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>UNEB UACE 2026 Candidate Support Portal</h1>
+        <p class="tagline">Uganda National Examinations Board &ndash; help for candidates, parents and schools</p>
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="timetable.html">Timetable</a></li>
+                <li><a href="helpdesk.html">Help Desk</a></li>
+                <li><a href="malpractice.html">Report Malpractice</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Thank You &ndash; Your Enquiry Has Been Received</h2>
+            <p>
+                A UNEB Help Desk officer will reply by email or telephone. For urgent matters during
+                the examination period, call the toll-free line <a href="tel:0800211077">0800 211 077</a>.
+            </p>
+            <h3>Summary of your enquiry</h3>
+            <ul class="square-list" id="summary">
+                <li>No enquiry details were received.</li>
+            </ul>
+            <p><a href="index.html">Return to the Home page</a></p>
+        </section>
+
+        <script>
+            // Read the values sent by the Help Desk form (method="get") and list them.
+            // textContent is used instead of innerHTML so typed text can never run as code.
+            var params = new URLSearchParams(window.location.search);
+            var labels = {
+                fullname: "Full name", email: "Email", phone: "Telephone",
+                indexno: "Index number", district: "District",
+                person_type: "Enquiry from", topic: "Topic(s)", message: "Message"
+            };
+            var list = document.getElementById("summary");
+            if (params.has("fullname")) {
+                list.innerHTML = "";
+                for (var key in labels) {
+                    var values = params.getAll(key);
+                    if (values.length === 0) { continue; }
+                    var item = document.createElement("li");
+                    var label = document.createElement("strong");
+                    label.textContent = labels[key] + ": ";
+                    item.appendChild(label);
+                    item.appendChild(document.createTextNode(values.join(", ")));
+                    list.appendChild(item);
+                }
+            }
+        </script>
+    </main>
+
+    <footer>
+        <h2>Contact UNEB</h2>
+        <address>
+            <strong>Uganda National Examinations Board</strong><br>
+            Plot 35, Martyrs Way, Ntinda<br>
+            P.O. Box 7066, Kampala, Uganda<br>
+            Toll free: <a href="tel:0800211077">0800 211 077</a> / <a href="tel:0800111427">0800 111 427</a><br>
+            Telephone: <a href="tel:+256414286635">+256 414 286 635</a><br>
+            Email: <a href="mailto:uneb@uneb.ac.ug">uneb@uneb.ac.ug</a>
+        </address>
+        <p class="copyright">&copy; 2026 Uganda National Examinations Board. All rights reserved.</p>
+        <p class="disclaimer">Student coursework prototype &ndash; not the official UNEB website. Visit <a href="https://uneb.ac.ug">uneb.ac.ug</a> for official information.</p>
+    </footer>
+
+</body>
+</html>
